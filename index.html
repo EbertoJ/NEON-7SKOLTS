@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N3ON 7SKOLTS Casino</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="casino-container">
+        <header style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <div style="flex: 1;"></div>
+            <div style="flex: 2; text-align: center;">
+                <h1 class="neon-title" style="letter-spacing: 2px; margin: 0;">NEON 7SKOLTS</h1>
+            </div>
+            <div style="flex: 1; display: flex; justify-content: flex-end;">
+                <button id="btn-mute" class="btn-secondary" style="font-size: 1.5rem; width: 50px; height: 50px; background: rgba(0,0,0,0.5); border: 1px solid #0ff;">🔊</button>
+            </div>
+        </header>
+
+        <!-- Integrated Bonus Display -->
+        <div id="free-spins-display" class="hidden" style="width: 100%; display: flex; justify-content: space-around; align-items: center; background: rgba(255,0,0,0.15); border: 1px solid #ff0000; border-radius: 15px; padding: 15px; margin-bottom: 15px; box-shadow: inset 0 0 20px rgba(255,0,0,0.3);">
+            <div style="text-align: center;">
+                <span style="display: block; font-size: 0.9rem; color: #ffcccc; letter-spacing: 2px; font-weight: bold;">RESTA</span>
+                <span id="fs-count" style="font-size: 3.5rem; font-weight: 900; color: #0f0; text-shadow: 0 0 15px #0f0; line-height: 1;">0</span>
+                <span style="display: block; font-size: 0.9rem; color: #ffcccc; font-weight: bold;">GIROS</span>
+            </div>
+            
+            <div id="bonus-accumulator" style="display: flex; flex-direction: column; align-items: center;">
+                <div style="background: #ff0000; color: white; padding: 2px 10px; border-radius: 10px; font-weight: 900; margin-bottom: 5px; font-size: 0.8rem; box-shadow: 0 0 10px #ff0000; letter-spacing: 1px;">x3 GLOBAL</div>
+                <span style="font-size: 1.1rem; color: #ffd700; text-shadow: 0 0 10px #ffd700; font-weight: bold; letter-spacing: 2px;">ACUMULADO</span>
+                <span id="bonus-accum-val" style="font-size: 3rem; font-weight: 900; color: #fff; text-shadow: 0 0 20px #ffd700, 0 0 40px #ffd700; line-height: 1.2;">$0</span>
+            </div>
+        </div>
+
+        <div class="stats-panel">
+            <div class="stat-box">
+                <span class="label">SALDO GLOBAL</span>
+                <span class="value" id="balance">$0</span>
+            </div>
+            <div class="stat-box">
+                <span class="label">PREMIO</span>
+                <span class="value win-text" id="win-amount">$0</span>
+            </div>
+        </div>
+
+        <div class="slot-machine" id="slot-machine">
+            <div class="reel" id="reel-0">
+                <div class="reel-inner"></div>
+            </div>
+            <div class="reel" id="reel-1">
+                <div class="reel-inner"></div>
+            </div>
+            <div class="reel" id="reel-2">
+                <div class="reel-inner"></div>
+            </div>
+        </div>
+
+        <div class="controls-panel" style="width: 100%; display: flex; flex-direction: column; gap: 20px;">
+            <div style="display: flex; justify-content: center;">
+                <button id="btn-buy-bonus" class="btn-bonus glow-effect-gold">
+                    <span style="font-size: 0.8rem; color: #fff; text-shadow: none;">COMPRAR BONUS (10 GIROS)</span>
+                    <strong id="bonus-cost">$0</strong>
+                </button>
+            </div>
+            
+            <div class="controls">
+                <button id="btn-info" class="btn-secondary info-btn" title="Tabla de Pagos">ℹ️</button>
+                <div class="bet-controls">
+                    <button id="btn-bet-down" class="btn-secondary">-</button>
+                    <div class="bet-display">
+                        <span>APUESTA</span>
+                        <div style="display: flex; align-items: center;">
+                            <strong id="bet-display-val" style="color: #0ff; font-size: 1.3rem;">$100</strong>
+                        </div>
+                    </div>
+                    <button id="btn-bet-up" class="btn-secondary">+</button>
+                    <button id="btn-bet-max" class="btn-secondary" style="font-size: 0.8rem; font-weight: bold; width: 45px;">MAX</button>
+                </div>
+                
+                <div class="spin-controls" style="display: flex; gap: 10px; align-items: center;">
+                    <button id="btn-auto" class="btn-secondary" style="font-size: 0.9rem; font-weight: bold; width: 60px; height: 60px;">AUTO</button>
+                    <button id="btn-spin" class="btn-primary glow-effect">GIRAR</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="message-area" class="message-area">¡Buena suerte!</div>
+    </div>
+
+    <!-- Modal Auto Spin -->
+    <div id="auto-spin-modal" class="modal hidden">
+        <div class="modal-content" style="width: 320px;">
+            <span class="close-btn" id="btn-close-auto">&times;</span>
+            <h2 style="color: #0f0; margin-bottom: 25px;">GIROS AUTOMÁTICOS</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                <button class="btn-quick btn-auto-opt" data-spins="10" style="font-size: 1.5rem; padding: 15px;">10</button>
+                <button class="btn-quick btn-auto-opt" data-spins="20" style="font-size: 1.5rem; padding: 15px;">20</button>
+                <button class="btn-quick btn-auto-opt" data-spins="50" style="font-size: 1.5rem; padding: 15px;">50</button>
+                <button class="btn-quick btn-auto-opt" data-spins="100" style="font-size: 1.5rem; padding: 15px;">100</button>
+            </div>
+            <p style="color: #aaa; font-size: 0.85rem; line-height: 1.4;">El autojuego finalizará si te quedas sin saldo.<br>Si ganas Bonus, se activará al instante.</p>
+        </div>
+    </div>
+
+    <!-- Modal Paytable -->
+    <div id="paytable-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="btn-close-modal">&times;</span>
+            <h2>TABLA DE PAGOS</h2>
+            <div class="paytable-grid">
+                <div class="pay-item"><span>🍒</span><span>2x</span></div>
+                <div class="pay-item"><span>🍋</span><span>3x</span></div>
+                <div class="pay-item"><span>🍉</span><span>4x</span></div>
+                <div class="pay-item"><span>🍇</span><span>5x</span></div>
+                <div class="pay-item"><span>🔔</span><span>10x</span></div>
+                <div class="pay-item"><span>💎</span><span>20x</span></div>
+                <div class="pay-item special"><span>7️⃣7️⃣7️⃣</span><span>5x + 10 Giros</span></div>
+            </div>
+            <p class="pay-note">* 10 Giros gratis se activan al obtener un 7️⃣ en cada uno de los 3 rodillos.<br>🔥 <strong>¡Durante los giros gratis, los 7️⃣ actúan como COMODÍN (Wild), hay más símbolos altos, y TODAS las ganancias se MULTIPLICAN x3!</strong> 🔥</p>
+            
+            <div class="lines-info">
+                <h3>6 LÍNEAS DE PAGO:</h3>
+                <div class="lines-grid">
+                    <span>1. Fila Superior</span>
+                    <span>2. Fila Media</span>
+                    <span>3. Fila Inferior</span>
+                    <span>4. Diagonal 📉</span>
+                    <span>5. Diagonal 📈</span>
+                    <span>6. Forma en V 🔽</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel (Hidden) -->
+    <div id="admin-modal" class="modal hidden">
+        <div class="modal-content admin-content">
+            <span class="close-btn" id="btn-close-admin">&times;</span>
+            <h2 style="color: #0f0; text-shadow: none; font-family: monospace; text-align: left;">> ADMIN_</h2>
+            <input type="text" id="admin-input" placeholder="Ingresa código..." autocomplete="off">
+            <p id="admin-output" class="admin-output"></p>
+            <p style="font-size: 0.7rem; color: #555; text-align: left; margin-top: 10px;">Comandos: WIN_777, WIN_DIAMANTE, FREE_SPINS, GIVE_MONEY</p>
+        </div>
+    </div>
+    
+    <!-- Bonus Intro Modal -->
+    <div id="bonus-intro-modal" class="modal hidden">
+        <div class="modal-content" style="text-align: center; border: 3px solid #ff0000; box-shadow: 0 0 50px #ff0000; padding: 40px; background: rgba(20,0,0,0.95); animation: pulse 2s infinite;">
+            <h2 class="neon-title" style="color: #ffcccc; font-size: 3rem;">¡GIROS GRATIS!</h2>
+            <p style="font-size: 1.5rem; margin: 20px 0;">¡Prepárate! Todos los premios se multiplicarán <span style="color:#0f0; font-weight:900;">x3</span> y hay más comodines 7️⃣.</p>
+            <p class="blink" style="color: #ffd700; font-weight: bold; margin-top: 30px; font-size: 1.2rem;">✨ Presiona CUALQUIER TECLA para empezar ✨</p>
+        </div>
+    </div>
+
+    <!-- Bonus Outro Modal -->
+    <div id="bonus-outro-modal" class="modal hidden">
+        <div class="modal-content" style="text-align: center; border: 3px solid #0f0; box-shadow: 0 0 50px #0f0; padding: 40px; background: rgba(0,20,0,0.95);">
+            <h2 class="neon-title" style="color: #ccffcc; font-size: 3rem;">¡BONUS FINALIZADO!</h2>
+            <p style="font-size: 1.5rem; margin: 10px 0;">Total Ganado:</p>
+            <div id="outro-win-amount" style="font-size: 4.5rem; font-weight: 900; color: #ffd700; text-shadow: 0 0 30px #ffd700; margin: 20px 0; transition: all 0.1s ease-out;">
+                $0
+            </div>
+            <p class="blink" style="color: #0f0; font-weight: bold; margin-top: 30px; font-size: 1.2rem;">✨ Presiona CUALQUIER TECLA para recoger ✨</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
